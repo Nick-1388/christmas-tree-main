@@ -101,7 +101,7 @@ You can easily make this tree your own by adding your personal photos and music.
 1. Place your audio files (`.mp3`, `.wav`, etc.) in `public/BGM/`.
 2. Run `npm run generate-bgm` (or just `npm install`).
 
-*For a detailed guide, please read [CUSTOMIZATION.md](CUSTOMIZATION.md).*
+*For a detailed guide, please read [CUSTOMIZATION-README.md](CUSTOMIZATION-README.md).*
 
 ## 🎮 Controls
 
