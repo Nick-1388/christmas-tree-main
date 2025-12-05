@@ -59,7 +59,7 @@ export default function App() {
   // Load photos from the photos folder automatically
   React.useEffect(() => {
     // Fetch the photo list from photos.json
-    fetch('/photos.json')
+    fetch(import.meta.env.BASE_URL + 'photos.json')
       .then(response => response.json())
       .then(photoUrls => {
         console.log(`Loaded ${photoUrls.length} photos from photos.json`);

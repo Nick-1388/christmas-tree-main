@@ -24,7 +24,7 @@ fs.readdir(photosDir, (err, files) => {
 
     // Create the photos array with proper paths
     // Don't use encodeURIComponent here - let the browser handle it naturally
-    const photos = photoFiles.map(file => `/photos/${file}`);
+    const photos = photoFiles.map(file => `photos/${file}`);
 
     // Write to photos.json
     fs.writeFileSync(outputFile, JSON.stringify(photos, null, 2));

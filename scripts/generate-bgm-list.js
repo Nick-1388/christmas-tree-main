@@ -22,7 +22,7 @@ const audioFiles = files
         const ext = path.extname(file).toLowerCase();
         return audioExtensions.includes(ext);
     })
-    .map(file => `/BGM/${file}`);
+    .map(file => `BGM/${file}`);
 
 // Write to bgm.json
 fs.writeFileSync(outputFile, JSON.stringify(audioFiles, null, 2));

@@ -8,7 +8,7 @@ export const BackgroundMusic: React.FC = () => {
 
     // Load audio files from bgm.json
     useEffect(() => {
-        fetch('/bgm.json')
+        fetch(import.meta.env.BASE_URL + 'bgm.json')
             .then(response => response.json())
             .then(files => {
                 console.log(`Loaded ${files.length} audio file(s) from bgm.json`);
