@@ -25,7 +25,8 @@ export const TreeStar: React.FC<TreeStarProps> = ({ mode }) => {
     const points = 5;
 
     for (let i = 0; i < points * 2; i++) {
-      const angle = (i * Math.PI) / points - Math.PI / 2;
+      // Changed to + Math.PI / 2 to make the star point UP
+      const angle = (i * Math.PI) / points + Math.PI / 2;
       const radius = i % 2 === 0 ? outerRadius : innerRadius;
       const x = Math.cos(angle) * radius;
       const y = Math.sin(angle) * radius;
@@ -50,7 +51,7 @@ export const TreeStar: React.FC<TreeStarProps> = ({ mode }) => {
   };
 
   // Target positions
-  const formedPos = useMemo(() => new THREE.Vector3(0, 13, 0), []);
+  const formedPos = useMemo(() => new THREE.Vector3(0, 13.2, 0), []); // Raised to 13.2 to sit on top
   // Memoize chaos position to prevent jitter on re-renders
   const chaosPos = useMemo(() => new THREE.Vector3(
     Math.random() * 20 - 10,
@@ -92,8 +93,8 @@ export const TreeStar: React.FC<TreeStarProps> = ({ mode }) => {
       // Gentle floating when settled
       starRef.current.position.y = formedPos.y + Math.sin(time * 1.5) * 0.05;
 
-      // Gentle rotation
-      starRef.current.rotation.z = time * 0.3;
+      // Gentle rotation - Left/Right (Y-axis)
+      starRef.current.rotation.y = time * 0.8;
 
     } else {
       // --- CHAOS MODE BEHAVIOR (Disappearing) ---
@@ -143,8 +144,8 @@ export const TreeStar: React.FC<TreeStarProps> = ({ mode }) => {
 
   return (
     <group ref={starRef} position={[0, 13, 0]}>
-      {/* Star Mesh - rotated to face camera */}
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
+      {/* Star Mesh - upright (XY plane) */}
+      <mesh rotation={[0, 0, 0]}>
         <extrudeGeometry args={[starShape, extrudeSettings]} />
         <meshStandardMaterial
           ref={materialRef}
@@ -157,6 +158,20 @@ export const TreeStar: React.FC<TreeStarProps> = ({ mode }) => {
           transparent={true} // Enable transparency for fading
         />
       </mesh>
+
+      {/* Eyes (Mario Star Style) */}
+      <group position={[0, 0.05, 0.3]}> {/* Moved forward to z=0.3 to ensure visibility */}
+        {/* Left Eye */}
+        <mesh position={[-0.18, 0, 0]}>
+          <capsuleGeometry args={[0.07, 0.22, 4, 8]} /> {/* Slightly larger */}
+          <meshBasicMaterial color="black" toneMapped={false} />
+        </mesh>
+        {/* Right Eye */}
+        <mesh position={[0.18, 0, 0]}>
+          <capsuleGeometry args={[0.07, 0.22, 4, 8]} /> {/* Slightly larger */}
+          <meshBasicMaterial color="black" toneMapped={false} />
+        </mesh>
+      </group>
 
       {/* Point Light for glow effect */}
       <pointLight
